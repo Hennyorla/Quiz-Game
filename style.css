@@ -1,0 +1,418 @@
+/* 🎨 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 📦 Container */
+.container {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* 🎬 Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes correctPulse {
+  0% { transform: scale(1); background-color: #c8e6c9; }
+  50% { transform: scale(1.1); background-color: #81c784; }
+  100% { transform: scale(1); background-color: #c8e6c9; }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* 📺 Screens */
+.screen {
+  display: none;
+  padding: 2rem;
+  text-align: center;
+}
+.screen.active {
+  display: block;
+}
+
+/* 🏁 Start Screen */
+#start-screen h1 {
+  color: #ff6f61;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+#start-screen p {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* ❓ Quiz Screen */
+.quiz-header {
+  margin-bottom: 2rem;
+}
+#question-text {
+  color: #333;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.quiz-info {
+  display: flex;  
+  justify-content: space-between;
+  color:#666;
+  margin-bottom: 10px;
+}
+
+/* 🟦 Answer Buttons */
+.answers-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+.answer-btn {
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+  color: #333;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.answer-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+.answer-btn.correct {
+  animation: correctPulse 0.6s ease;
+  color: white;
+}
+.answer-btn.incorrect {
+  animation: wrongShake 0.5s ease;
+  background: #f28b82;
+  color: white;
+}
+
+/* 📊 Progress Bar */
+.progress-bar {
+  background-color: #eee;
+  border-radius: 10px;
+  height: 12px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+.progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff6f61, #ffcc70);
+  transition: width 0.4s ease;
+}
+
+/* 🏆 Result Screen */
+#result-screen h1 {
+  color: #ff6f61;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+.result-info {
+  background: linear-gradient(45deg, #a1c4fd, #c2e9fb);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.result-info p {
+  color: #333;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+#result-message {
+  font-size: 1.5rem;
+  color: #ff6f61;
+  font-weight: 600;
+  animation: bounce 2s infinite;
+}
+
+/* 🔘 Buttons */
+button {
+  background: linear-gradient(45deg, #ff6f61, #ffcc70);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+button:hover {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+}
+
+/* 📱 Responsiveness */
+@media (max-width: 500px) {
+  body {
+    padding: 0.5rem;
+  }
+  .screen {
+    padding: 1rem;
+  }
+  #start-screen h1 {
+    font-size: 2rem;
+  }
+  #start-screen p {
+    font-size: 1rem;
+  }
+  #question-text {
+    font-size: 1.2rem;
+  }
+  .answer-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+  button {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+/* 🎨 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 📦 Container */
+.container {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* 🎬 Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes correctPulse {
+  0% { transform: scale(1); background-color: #c8e6c9; }
+  50% { transform: scale(1.1); background-color: #81c784; }
+  100% { transform: scale(1); background-color: #c8e6c9; }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* 📺 Screens */
+.screen {
+  display: none;
+  padding: 2rem;
+  text-align: center;
+}
+.screen.active {
+  display: block;
+}
+
+/* 🏁 Start Screen */
+#start-screen h1 {
+  color: #ff6f61;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+#start-screen p {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* ❓ Quiz Screen */
+.quiz-header {
+  margin-bottom: 2rem;
+}
+#question-text {
+  color: #333;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.quiz-info {
+  display: flex;  
+  justify-content: space-between;
+  color:#666;
+  margin-bottom: 10px;
+}
+
+/* 🟦 Answer Buttons */
+.answers-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+.answer-btn {
+  background: linear-gradient(45deg, #e61e24, #fad0c4);
+  color: #333;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.answer-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+.answer-btn.correct {
+  animation: correctPulse 0.6s ease;
+  color: rgb(3, 199, 22);
+  background-color: #e803af;
+  border-color: #9caf0b;
+}
+.answer-btn.incorrect {
+  animation: wrongShake 0.5s ease;
+  background: #f28b82;
+  color: white;
+  border-color: #49140f;
+}
+
+/* 📊 Progress Bar */
+.progress-bar {
+  background-color: #eee;
+  border-radius: 10px;
+  height: 12px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+.progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff6f61, #ffcc70);
+  transition: width 0.4s ease;
+}
+
+/* 🏆 Result Screen */
+#result-screen h1 {
+  color: #ff6f61;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+.result-info {
+  background: linear-gradient(45deg, #a1c4fd, #c2e9fb);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+.result-info p {
+  color: #333;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+#result-message {
+  font-size: 1.5rem;
+  color: #ff6f61;
+  font-weight: 600;
+  animation: bounce 2s infinite;
+}
+
+/* 🔘 Buttons */
+button {
+  background: linear-gradient(45deg, #ff6f61, #ffcc70);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+button:hover {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+}
+
+/* 📱 Responsiveness */
+@media (max-width: 500px) {
+  body {
+    padding: 0.5rem;
+  }
+  .screen {
+    padding: 1rem;
+  }
+  #start-screen h1 {
+    font-size: 2rem;
+  }
+  #start-screen p {
+    font-size: 1rem;
+  }
+  #question-text {
+    font-size: 1.2rem;
+  }
+  .answer-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+  button {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
